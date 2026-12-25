@@ -1,13 +1,78 @@
-# ADC Playwright automation
+# ADC quality check — simple guide
 
-One Playwright project for ADC Admin Panel.
+This is an automatic check for the ADC Admin Panel.
 
-- **adc-api**: backend API + database
-- **adc-ui**: frontend + database
+It signs in, tries the real work, and writes a report. You can see which checks **passed** and which **failed**.
 
-Reports: terminal list, HTML (`playwright-report/`), JUnit (`test-results/junit.xml`).
+## Who does what
 
-## Setup
+| Person | Simple meaning |
+| --- | --- |
+| Maker | The person who creates or changes a record |
+| Checker | The person who reviews that record |
+
+Rules:
+
+- Maker and Checker must be two different people
+- A Maker cannot approve their own work
+- One person can have only one live sign-in at a time
+
+## What is checked
+
+### Sign in and password
+
+- Login and logout
+- Forgot password
+- Change password
+- First-time login
+
+### Setup screens
+
+- Service location
+- Service configuration
+- Charge configuration
+- Operating limit
+- Product availability
+- Card BIN setup
+- Bank and wallet setup
+- Service request type
+- Event
+- Notification
+- Content and branding
+
+### Approval and dispute
+
+- Configuration approval queue
+- Transaction approval queue
+- Dispute list
+- Create dispute
+
+### Pages in the browser
+
+- Login page
+- Service Request page
+
+A short daily check also confirms that the system is up, the Maker can sign in, and the Service Request list opens.
+
+## Before the check can run
+
+Ask the technical person to confirm these are ready:
+
+1. The ADC system is started
+2. The website is open in the browser
+3. A Maker login and a Checker login are available
+4. The test database is available, if you want the check to look at stored records too
+
+Default addresses:
+
+| Part | Address |
+| --- | --- |
+| System service | `http://localhost:8085/adc-admin` |
+| Website | `http://localhost:3000` |
+
+## Setup, once
+
+A technical person does this the first time:
 
 ```powershell
 cd D:\mehedi\ADC\qa-playwright
@@ -16,33 +81,70 @@ npm install
 npx playwright install chromium
 ```
 
-Fill `.env` with the API URL, UI URL, Maker/Checker users, and database.
+Then they open the new `.env` file and fill in:
 
-Start ADC first:
+- website address
+- system address
+- Maker username and password
+- Checker username and password
+- database details, if stored records should be checked
 
-- Backend: `http://localhost:8085/adc-admin` (or `8091` for the Docker e2e stack)
-- Frontend: `http://localhost:3000` with `NEXT_PUBLIC_USE_MOCK=false`
+`.env` is the private settings file. Keep it on this computer only.
 
-## Run
+## Start order
+
+1. Start the database
+2. Start the ADC system
+3. Start the website
+4. Run the check
+
+## How to run
+
+Open PowerShell in `D:\mehedi\ADC\qa-playwright`, then use one of these:
+
+| What you want | Command |
+| --- | --- |
+| Quick daily check | `npm run test:smoke` |
+| Check the system behind the screen | `npm run test:api` |
+| Check the website pages | `npm run test:ui` |
+| Check everything | `npm test` |
+| Open the report | `npm run report` |
+
+If the system, website, or login details are missing, the check does not fail blindly. It skips those tests and writes the reason.
+
+## How to read the result
+
+After the run:
+
+- Green or **passed** means that step worked
+- Red or **failed** means that step did not work
+- **Skipped** means the check could not run, usually because the system was not started or a login was missing
+
+You can open a full report with:
 
 ```powershell
-npm run test:smoke
-npm run test:api
-npm run test:ui
-npm test
 npm run report
 ```
 
-If the API, UI, or credentials are missing, tests are skipped with a clear reason.
+The report is also saved in the `playwright-report` folder.
 
-## What is covered first
+## How a setup check works
 
-API + database for the suitable stories:
+Most setup screens follow the same path:
 
-- Authentication: 137496, 137497, 137498, 139478
-- Configuration masters: 113492, 105138, 108580, 108772, 126813, 130743, 130744, 139720, 139723, 110254, 114866
-- Queues and disputes: 143488, 145535, 110188, 146481, 146482
+1. Maker creates a record
+2. The record waits for review
+3. Maker tries to approve it, and the system refuses
+4. Checker approves or rejects it
+5. The check looks at the stored record, if the database is connected
 
-UI still covers login and Service Request create.
+## Notes for the technical person
 
-Live forgot-password OTP and first-login password change need the optional `.env` values. Password-changing success paths are not run against the shared Maker user.
+- Tool: Playwright with TypeScript
+- Behind-the-screen tests: `tests/adc-api/`
+- Website tests: `tests/adc-ui/`
+- Shared helpers: `src/`
+- Settings example: `.env.example`
+- Never save `.env` in the project history
+- Forgot-password and first-login live checks need the optional values in `.env`
+- The shared Maker password is not changed by these tests
