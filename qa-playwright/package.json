@@ -1,0 +1,27 @@
+{
+  "name": "qa-playwright",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ADC Admin Panel automation: API + database and frontend + database",
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test --project=adc-api",
+    "test:ui": "playwright test --project=adc-ui",
+    "test:smoke": "playwright test --grep @smoke",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.11.10",
+    "dotenv": "^16.4.7",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  },
+  "optionalDependencies": {
+    "oracledb": "^6.7.1"
+  }
+}

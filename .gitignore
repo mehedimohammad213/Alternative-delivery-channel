@@ -1,0 +1,7 @@
+qa-playwright/node_modules/
+qa-playwright/.env
+qa-playwright/playwright-report/
+qa-playwright/test-results/
+qa-playwright/blob-report/
+qa-playwright/playwright/.cache/
+.env
