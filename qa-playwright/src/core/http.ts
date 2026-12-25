@@ -27,7 +27,7 @@ export async function readBody(response: APIResponse): Promise<{ json: any; text
 
 export async function callApi(
   request: APIRequestContext,
-  method: "GET" | "POST",
+  method: "GET" | "POST" | "PUT",
   path: string,
   options: { token?: string; data?: unknown } = {},
 ): Promise<ApiResult> {
@@ -41,6 +41,29 @@ export async function callApi(
     method,
     headers,
     data: options.data === undefined ? undefined : options.data,
+  });
+  const body = await readBody(response);
+  return {
+    status: response.status(),
+    json: body.json,
+    text: body.text,
+    headers: response.headers(),
+  };
+}
+
+export async function callMultipart(
+  request: APIRequestContext,
+  method: "POST" | "PUT",
+  path: string,
+  fields: Record<string, string>,
+  token?: string,
+): Promise<ApiResult> {
+  const headers: Record<string, string> = { "X-Device-ID": "qa-playwright" };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const response = await request.fetch(apiUrl(path), {
+    method,
+    headers,
+    multipart: fields,
   });
   const body = await readBody(response);
   return {

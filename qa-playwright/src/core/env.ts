@@ -21,6 +21,12 @@ export const adcEnv = {
   dbUser: read("ADC_DB_USER"),
   dbPassword: read("ADC_DB_PASSWORD"),
   dbConnectString: read("ADC_DB_CONNECT_STRING"),
+  recoveryMethod: read("ADC_RECOVERY_METHOD", "EMAIL"),
+  recoveryContact: read("ADC_RECOVERY_CONTACT"),
+  recoveryOtp: read("ADC_RECOVERY_OTP"),
+  firstLoginUsername: read("ADC_FIRST_LOGIN_USERNAME"),
+  firstLoginPassword: read("ADC_FIRST_LOGIN_PASSWORD"),
+  firstLoginNewPassword: read("ADC_FIRST_LOGIN_NEW_PASSWORD"),
 };
 
 export function hasApiCredentials(): boolean {

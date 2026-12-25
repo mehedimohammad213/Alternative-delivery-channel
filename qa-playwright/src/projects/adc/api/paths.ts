@@ -20,4 +20,13 @@ export const adcPaths = {
   reject: (requestUuid: string) =>
     `/api/v1/adc/service-request-types/approval-requests/${requestUuid}/reject`,
   published: (code: string) => `/api/v1/adc/integration/service-request-types/${code}`,
+  session: "/api/v1/identity/session",
+  passwordPolicy: "/api/v1/auth/password-policy",
+  firstLoginSetPassword: "/api/v1/auth/first-login/set-password",
+  changePassword: "/api/v1/change-password",
+  requestOtp: "/api/v1/auth/forgot-password/request-otp",
+  resendOtp: "/api/v1/auth/forgot-password/resend-otp",
+  verifyOtp: "/api/v1/auth/forgot-password/verify-otp",
+  resetPassword: "/api/v1/auth/forgot-password/reset-password",
+  services: "/api/v1/adc/services",
 };

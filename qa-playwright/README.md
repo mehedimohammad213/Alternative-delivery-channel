@@ -37,7 +37,12 @@ If the API, UI, or credentials are missing, tests are skipped with a clear reaso
 
 ## What is covered first
 
-- Login, identity, refresh, 401
-- Service Request Configuration Maker-Checker flow
-- Database proof on `stp_service_request_type` and `wf_approval_request`
-- UI login and Service Request create
+API + database for the suitable stories:
+
+- Authentication: 137496, 137497, 137498, 139478
+- Configuration masters: 113492, 105138, 108580, 108772, 126813, 130743, 130744, 139720, 139723, 110254, 114866
+- Queues and disputes: 143488, 145535, 110188, 146481, 146482
+
+UI still covers login and Service Request create.
+
+Live forgot-password OTP and first-login password change need the optional `.env` values. Password-changing success paths are not run against the shared Maker user.

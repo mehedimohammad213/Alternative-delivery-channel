@@ -2,7 +2,7 @@
 
 ADC Admin Panel QA automation.
 
-The Playwright suite is in `qa-playwright/`:
+The Playwright suite is in `qa-playwright/`. It covers the built authentication stories, configuration masters, approval queues, and disputes.
 
 - `adc-api`: backend API + database
 - `adc-ui`: frontend + database
