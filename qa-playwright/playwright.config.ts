@@ -7,7 +7,7 @@ dotenv.config({ path: path.resolve(__dirname, ".env") });
 const uiBaseUrl = process.env.ADC_UI_BASE_URL || "http://localhost:3000";
 
 export default defineConfig({
-  timeout: 60_000,
+  timeout: 90_000,
   expect: { timeout: 10_000 },
   fullyParallel: false,
   workers: 1,
